@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./index.css" />
+    <title>Basketball Scoreboard</title>
+  </head>
+  <body>
+    <main class="scoreboard" aria-label="Basketball scoreboard">
+      <section class="team" id="home-team" aria-labelledby="home-label">
+        <h1 class="team__name" id="home-label">Home</h1>
+        <output id="btn-one" class="team__score" aria-label="Home score"
+          >18</output
+        >
+        <div class="team__controls" aria-label="Add points to home score">
+          <button
+            onclick="addPoints('btn-one', 1)"
+            type="button"
+            aria-label="Add 1 point to home"
+          >
+            +1
+          </button>
+          <button
+            onclick="addPoints('btn-one', 2)"
+            type="button"
+            aria-label="Add 2 points to home"
+          >
+            +2
+          </button>
+          <button
+            onclick="addPoints('btn-one', 3)"
+            type="button"
+            aria-label="Add 3 points to home"
+          >
+            +3
+          </button>
+        </div>
+      </section>
+
+      <section class="team" id="guest-team" aria-labelledby="guest-label">
+        <h2 class="team__name" id="guest-label">Away</h2>
+        <output id="btn-two" class="team__score" aria-label="Guest score"
+          >16</output
+        >
+        <div class="team__controls" aria-label="Add points to guest score">
+          <button
+            onclick="addPoints('btn-two', 1)"
+            type="button"
+            aria-label="Add 1 point to guest"
+          >
+            +1
+          </button>
+          <button
+            onclick="addPoints('btn-two', 2)"
+            type="button"
+            aria-label="Add 2 points to guest"
+          >
+            +2
+          </button>
+          <button
+            onclick="addPoints('btn-two', 3)"
+            type="button"
+            aria-label="Add 3 points to guest"
+          >
+            +3
+          </button>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Game stats">
+        <div class="stat">
+          <h3 class="stat__label">Period</h3>
+          <output class="stat__value" id="period">1</output>
+          <div class="stat__controls">
+            <button
+              onclick="incrementPeriod()"
+              type="button"
+              aria-label="Next period"
+            >
+              +
+            </button>
+            <button
+              onclick="decrementPeriod()"
+              type="button"
+              aria-label="Previous period"
+            >
+              −
+            </button>
+          </div>
+        </div>
+
+        <div class="stat">
+          <h3 class="stat__label">Fouls</h3>
+          <output class="stat__value" id="fouls">0</output>
+          <div class="stat__controls">
+            <button
+              onclick="incrementFouls()"
+              type="button"
+              aria-label="Add foul"
+            >
+              +
+            </button>
+            <button
+              onclick="decrementFouls()"
+              type="button"
+              aria-label="Remove foul"
+            >
+              −
+            </button>
+          </div>
+        </div>
+
+        <div class="stat">
+          <h3 class="stat__label">Time</h3>
+          <output class="stat__value" id="timer">12:00</output>
+          <div class="stat__controls">
+            <button
+              onclick="toggleTimer()"
+              type="button"
+              aria-label="Start/Stop timer"
+              id="timer-btn"
+            >
+              Start
+            </button>
+            <button
+              onclick="resetTimer()"
+              type="button"
+              aria-label="Reset timer"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <button class="new-game" type="button" onclick="newGame()">
+        New Game
+      </button>
+    </main>
+    <script src="./index.js"></script>
+  </body>
+</html>
